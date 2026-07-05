@@ -1,113 +1,67 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Santri</title>
+@extends('layouts.app')
 
-    @vite(['resources/css/app.css'])
-</head>
+@section('content')
 
-<body class="bg-slate-950 text-white">
+<div class="max-w-7xl mx-auto">
 
-<div class="min-h-screen p-8">
-
-    <!-- HEADER -->
-    <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row justify-between items-center gap-5 mb-8">
 
         <div>
-
-            <h1 class="text-4xl font-bold">
-                 Data Santri
-            </h1>
-
-            <p class="text-slate-400 mt-2">
-                Manajemen data santri pada sistem OCR Santri
-            </p>
-
+            <h1 class="text-3xl font-bold text-slate-800">👨‍🎓 Data Santri</h1>
+            <p class="text-slate-500 mt-1">Manajemen Data Santri dan Hasil OCR</p>
         </div>
 
-        <a
-            href="{{ route('santri.create') }}"
-            class="bg-blue-600 hover:bg-blue-700 px-5 py-3 rounded-xl font-semibold transition">
+        <div class="flex gap-3">
+            <a href="{{ route('santri.create') }}"
+               class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-xl font-semibold shadow">
+                ➕ Tambah Santri
+            </a>
 
-            + Tambah Santri
-
-        </a>
-
-    </div>
-
-    <!-- TOTAL SANTRI -->
-    <div class="grid md:grid-cols-4 gap-6 mb-8">
-
-        <div class="bg-blue-600 rounded-2xl p-6 shadow-lg">
-
-            <h3 class="text-lg">
-                Total Santri
-            </h3>
-
-            <p class="text-4xl font-bold mt-3">
-                {{ count($santris) }}
-            </p>
-
+            <a href="{{ route('berkas.create') }}"
+               class="bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded-xl font-semibold shadow">
+                📷 Scan OCR
+            </a>
         </div>
 
     </div>
 
-    <!-- ALERT -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+
+        <div class="bg-blue-600 rounded-2xl p-6 shadow-lg text-white">
+            <p class="text-blue-100">Total Santri</p>
+            <h2 class="text-4xl font-bold mt-2">{{ $santris->count() }}</h2>
+        </div>
+
+    </div>
+
     @if(session('success'))
-
-        <div class="bg-green-600 text-white p-4 rounded-xl mb-6 shadow">
-
-            {{ session('success') }}
-
-        </div>
-
+    <div class="mb-6 rounded-xl bg-green-100 border border-green-300 text-green-700 px-5 py-4">
+        {{ session('success') }}
+    </div>
     @endif
 
-    <!-- TABLE -->
-    <div class="bg-slate-900 rounded-2xl shadow-xl overflow-hidden">
+    <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
 
-        <div class="p-6 border-b border-slate-800">
-
-            <h2 class="text-xl font-semibold">
-                Daftar Santri
-            </h2>
-
+        <div class="px-6 py-5 border-b flex justify-between items-center">
+            <h2 class="text-xl font-bold text-slate-700">Daftar Data Santri</h2>
+            <span class="text-sm text-slate-500">Total {{ $santris->count() }} Santri</span>
         </div>
 
         <div class="overflow-x-auto">
 
-            <table class="w-full">
+            <table class="min-w-[1100px] w-full">
 
-                <thead class="bg-slate-800">
+                <thead class="bg-slate-800 text-white">
 
                     <tr>
-
-                        <th class="p-4 text-left">
-                            No
-                        </th>
-
-                        <th class="p-4 text-left">
-                            NIS
-                        </th>
-
-                        <th class="p-4 text-left">
-                            Nama
-                        </th>
-
-                        <th class="p-4 text-left">
-                            Kelas
-                        </th>
-
-                        <th class="p-4 text-left">
-                            Alamat
-                        </th>
-
-                        <th class="p-4 text-center">
-                            Aksi
-                        </th>
-
+                        <th class="px-5 py-4 text-left">No</th>
+                        <th class="px-5 py-4 text-left">Jenis</th>
+                        <th class="px-5 py-4 text-left">NIS</th>
+                        <th class="px-5 py-4 text-left">Nama Santri</th>
+                        <th class="px-5 py-4 text-left">Dokumen OCR</th>
+                        <th class="px-5 py-4 text-left">Tanggal</th>
+                        <th class="px-5 py-4 text-center w-72">Aksi</th>
                     </tr>
 
                 </thead>
@@ -116,76 +70,72 @@
 
                 @forelse($santris as $santri)
 
-                    <tr class="border-b border-slate-800 hover:bg-slate-800 transition">
+                <tr class="border-b hover:bg-slate-50">
 
-                        <td class="p-4">
-                            {{ $loop->iteration }}
-                        </td>
+                    <td class="px-5 py-4">{{ $loop->iteration }}</td>
 
-                        <td class="p-4">
-                            {{ $santri->nis }}
-                        </td>
+                    <td class="px-5 py-4">
+                        @if(str_starts_with($santri->nis,'OCR-'))
+                        <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-xs font-semibold">OCR</span>
+                        @else
+                        <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">Manual</span>
+                        @endif
+                    </td>
 
-                        <td class="p-4">
-                            {{ $santri->nama }}
-                        </td>
+                    <td class="px-5 py-4">{{ $santri->nis }}</td>
+                    <td class="px-5 py-4 font-semibold">{{ $santri->nama }}</td>
 
-                        <td class="p-4">
-                            {{ $santri->kelas }}
-                        </td>
+                    <td class="px-5 py-4">
+                        @if($santri->berkas->count())
+                        <span class="text-blue-600">{{ $santri->berkas->first()->nama_file }}</span>
+                        @else
+                        <span class="text-slate-400">Tidak Ada</span>
+                        @endif
+                    </td>
 
-                        <td class="p-4">
-                            {{ $santri->alamat }}
-                        </td>
+                    <td class="px-5 py-4">{{ $santri->created_at->format('d M Y') }}</td>
 
-                        <td class="p-4">
+                    <td class="px-5 py-4 whitespace-nowrap">
 
-                            <div class="flex flex-wrap justify-center gap-2">
+                        <div class="flex items-center justify-center gap-2">
 
-                                <a
-                                    href="{{ route('santri.edit',$santri->id) }}"
-                                    class="bg-yellow-500 hover:bg-yellow-600 text-black px-3 py-2 rounded-lg text-sm font-semibold">
+                            @if($santri->berkas->count())
+                            <a href="{{ route('berkas.index') }}"
+                               class="inline-flex items-center bg-cyan-500 hover:bg-cyan-600 text-white px-3 py-2 rounded-lg text-sm">
+                                OCR
+                            </a>
+                            @endif
 
-                                    Edit
+                            <a href="{{ route('santri.edit',$santri->id) }}"
+                               class="inline-flex items-center bg-yellow-400 hover:bg-yellow-500 text-black px-3 py-2 rounded-lg text-sm">
+                                ✏ Edit
+                            </a>
 
-                                </a>
+                            <form action="{{ route('santri.destroy',$santri->id) }}" method="POST" class="inline">
+                                @csrf
+                                @method('DELETE')
 
-                                <form
-                                    action="{{ route('santri.destroy',$santri->id) }}"
-                                    method="POST">
+                                <button type="submit"
+                                    onclick="return confirm('Yakin ingin menghapus data ini?')"
+                                    class="inline-flex items-center bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded-lg text-sm">
+                                    🗑 Hapus
+                                </button>
 
-                                    @csrf
-                                    @method('DELETE')
+                            </form>
 
-                                    <button
-                                        type="submit"
-                                        onclick="return confirm('Yakin ingin menghapus data ini?')"
-                                        class="bg-red-600 hover:bg-red-700 px-3 py-2 rounded-lg text-sm">
+                        </div>
 
-                                        Hapus
+                    </td>
 
-                                    </button>
-
-                                </form>
-
-                            </div>
-
-                        </td>
-
-                    </tr>
+                </tr>
 
                 @empty
 
-                    <tr>
-
-                        <td colspan="6"
-                            class="text-center p-8 text-slate-400">
-
-                            Belum ada data santri
-
-                        </td>
-
-                    </tr>
+                <tr>
+                    <td colspan="7" class="text-center py-12 text-slate-500">
+                        Belum ada data santri.
+                    </td>
+                </tr>
 
                 @endforelse
 
@@ -197,20 +147,6 @@
 
     </div>
 
-    <!-- KEMBALI DASHBOARD -->
-    <div class="mt-8">
-
-        <a
-            href="/dashboard"
-            class="bg-slate-700 hover:bg-slate-600 px-5 py-3 rounded-xl">
-
-            ← Kembali ke Dashboard
-
-        </a>
-
-    </div>
-
 </div>
 
-</body>
-</html>
+@endsection

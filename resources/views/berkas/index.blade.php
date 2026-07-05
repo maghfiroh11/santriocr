@@ -111,13 +111,12 @@
                             <div class="flex flex-col gap-2">
 
                                 <a
-                                    href="{{ asset('storage/'.$item->file_path) }}"
-                                    target="_blank"
-                                    class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-xl text-center">
+    href="{{ route('berkas.show', $item->id) }}"
+    class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-xl text-center">
 
-                                    📄 Lihat File
+    📄 Lihat File
 
-                                </a>
+</a>
 
                                 @if($item->ocr_result)
 

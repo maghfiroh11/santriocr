@@ -15,28 +15,33 @@
     <!-- SIDEBAR -->
     <aside class="w-80 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-800 text-white flex flex-col shadow-2xl">
 
-        <!-- LOGO -->
-        <div class="p-8 border-b border-slate-700">
+      <!-- LOGO -->
+<div class="p-8 border-b border-slate-700">
 
-            <div class="flex items-center gap-4">
+    <div class="flex items-center gap-4">
 
-                <div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-blue-500 to-indigo-600 flex items-center justify-center text-2xl font-bold shadow-lg">
-                    O
-                </div>
-
-                <div>
-                    <h1 class="text-3xl font-bold">
-                        OCR Santri
-                    </h1>
-
-                    <p class="text-slate-400">
-                        Sistem Administrasi Digital
-                    </p>
-                </div>
-
-            </div>
-
+        <!-- Logo PPIQ -->
+        <div class="w-20 h-20 rounded-full overflow-hidden bg-white shadow-lg border-2 border-slate-600">
+            <img
+                src="{{ asset('images/logoppiq.jpg') }}"
+                alt="Logo PPIQ"
+                class="w-full h-full object-cover">
         </div>
+
+        <!-- Nama Sistem -->
+        <div>
+            <h1 class="text-3xl font-bold text-white">
+
+            </h1>
+
+            <p class="text-slate-400">
+                Sistem OCR Santri
+            </p>
+        </div>
+
+    </div>
+
+</div>
 
         <!-- MENU -->
         <div class="flex-1 p-6">
@@ -111,7 +116,7 @@
                         </h3>
 
                         <p class="text-slate-400 text-sm">
-                            Administrator
+
                         </p>
 
                     </div>

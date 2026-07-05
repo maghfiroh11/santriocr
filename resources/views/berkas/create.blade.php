@@ -4,7 +4,6 @@
 
 <div class="max-w-7xl mx-auto">
 
-```
 <!-- HEADER -->
 <div class="mb-8">
 

@@ -12,13 +12,13 @@
         </h1>
 
         <p class="text-lg opacity-90">
-            Monitoring OCR, CER dan Accuracy dokumen santri secara realtime.
+            Monitoring OCR, CER dan Accuracy dokumen administrasi santri.
         </p>
 
         @if(auth()->user()->role == 'admin')
 
         <div class="mt-4 inline-block px-4 py-2 bg-yellow-400 text-black rounded-xl font-bold">
-            👑 Administrator
+             Admin
         </div>
 
         @endif
@@ -64,7 +64,7 @@
         <div class="bg-white rounded-3xl shadow-xl p-6">
 
             <h3 class="text-xl font-bold mb-4">
-                Grafik OCR
+                Grafik Akurasi OCR
             </h3>
 
             <canvas id="ocrChart"></canvas>
@@ -74,7 +74,7 @@
         <div class="bg-white rounded-3xl shadow-xl p-6">
 
             <h3 class="text-xl font-bold mb-4">
-                Grafik CER
+                Grafik Character Error Rate (CER)
             </h3>
 
             <canvas id="cerChart"></canvas>
@@ -90,7 +90,7 @@
            class="bg-blue-600 hover:scale-105 transition duration-300 text-white rounded-3xl p-8 shadow-xl">
 
             <h3 class="text-2xl font-bold">
-                👨‍🎓 Data Santri
+                Data Santri
             </h3>
 
             <p class="mt-3">
@@ -134,7 +134,7 @@
     <div class="border-t pt-8">
 
         <h2 class="text-3xl font-bold mb-6">
-            👑 Menu Administrator
+            Menu Administrator
         </h2>
 
         <div class="grid lg:grid-cols-2 gap-6">

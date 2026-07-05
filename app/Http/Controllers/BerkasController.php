@@ -197,7 +197,20 @@ class BerkasController extends Controller
                 'Berkas berhasil dihapus'
             );
     }
+public function show(Berkas $berka)
+{
+    if (!$berka->file_path || !Storage::disk('public')->exists($berka->file_path)) {
 
+        return redirect()
+            ->route('berkas.index')
+            ->with('error', 'File tidak ditemukan.');
+
+    }
+
+    return view('berkas.show', [
+        'berkas' => $berka
+    ]);
+}
     /*
     |--------------------------------------------------------------------------
     | PERHITUNGAN CER

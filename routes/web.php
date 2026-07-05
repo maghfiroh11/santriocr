@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\SantriController;
 use App\Http\Controllers\BerkasController;
 
+
 use App\Models\Santri;
 use App\Models\Berkas;
 
@@ -87,25 +88,17 @@ Route::middleware('auth')->group(function () {
     |--------------------------------------------------------------------------
     */
 
-    Route::get(
-        '/berkas',
-        [BerkasController::class, 'index']
-    )->name('berkas.index');
+    Route::get('/berkas', [BerkasController::class, 'index'])
+        ->name('berkas.index');
 
-    Route::get(
-        '/berkas/create',
-        [BerkasController::class, 'create']
-    )->name('berkas.create');
+    Route::get('/berkas/create', [BerkasController::class, 'create'])
+        ->name('berkas.create');
 
-    Route::post(
-        '/berkas',
-        [BerkasController::class, 'store']
-    )->name('berkas.store');
+    Route::post('/berkas', [BerkasController::class, 'store'])
+        ->name('berkas.store');
 
-    Route::delete(
-        '/berkas/{berka}',
-        [BerkasController::class, 'destroy']
-    )->name('berkas.destroy');
+    Route::delete('/berkas/{berka}', [BerkasController::class, 'destroy'])
+        ->name('berkas.destroy');
 
     /*
     |--------------------------------------------------------------------------
@@ -113,10 +106,8 @@ Route::middleware('auth')->group(function () {
     |--------------------------------------------------------------------------
     */
 
-    Route::post(
-        '/berkas/{id}/ground-truth',
-        [BerkasController::class, 'saveGroundTruth']
-    )->name('berkas.groundtruth');
+    Route::post('/berkas/{id}/ground-truth', [BerkasController::class, 'saveGroundTruth'])
+        ->name('berkas.groundtruth');
 
     /*
     |--------------------------------------------------------------------------
@@ -126,7 +117,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/laporan-ocr', function () {
 
-        if (!auth()->user()->isAdmin()) {
+        if (auth()->user()->role !== 'admin') {
             abort(403);
         }
 
@@ -149,7 +140,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/analisis-ocr', function () {
 
-        if (!auth()->user()->isAdmin()) {
+        if (auth()->user()->role !== 'admin') {
             abort(403);
         }
 

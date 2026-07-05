@@ -18,8 +18,10 @@
 
                 <div class="w-24 h-24 mx-auto rounded-3xl bg-blue-600 flex items-center justify-center shadow-lg mb-5">
 
-                    <span class="text-4xl">
-                        📖
+                    <span class="text-2xl">
+                            <img src="{{ asset('images/logoppiq.jpg') }}"
+                     alt="Logo PPIQ"
+                     class="w-20 h-20 mx-auto rounded-full shadow-xl mb-4">
                     </span>
 
                 </div>
